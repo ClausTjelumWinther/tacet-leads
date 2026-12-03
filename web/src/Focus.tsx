@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { addDays, kr, short, today } from "./dates";
-import { FOKUS_LOFT, KATEGORI, STAGES, addNote, iFokus, setFokus, completeStep, completeTask, errorText, haendelserFor, moveNextStep, projectName, setFaktura, setGenkoeb, setLinkedin, setStage, setVelatir, type Data, type Faktura, type Projekt, type Stage } from "./data";
+import { FOKUS_LOFT, KATEGORI, STAGES, addNote, iFokus, setFokus, completeStep, completeTask, createTask, errorText, haendelserFor, moveNextStep, projectName, setFaktura, setGenkoeb, setLinkedin, setStage, setVelatir, type Data, type Faktura, type Projekt, type Stage } from "./data";
 import NextStep from "./NextStep";
 import { kundeStatus } from "./Kunder";
 import { Activity, Contact, Group, LinkedinFelt, PersonRow, ProjectRow, Promises, Timeline, WhenChip, boldenHosDig } from "./parts";
@@ -130,7 +130,8 @@ export default function Focus({ data, focusKey, tabLabel, onBack, onOpen, onChan
               <Fakturering key={p.id} p={p} onSave={f => run(() => setFaktura(p.virksomhed_id!, f), "Faktureringsoplysninger er gemt")} />
             )}
             <section className="panel"><div className="sec">Små løfter</div>
-              <Promises items={loefterP} onDone={id => run(() => completeTask(id), "Løftet er klaret")} /></section>
+              <Promises key={p.id} items={loefterP} onDone={id => run(() => completeTask(id), "Løftet er klaret")}
+                onAdd={(t, d) => run(() => createTask(t, d, { projekt_id: p.id }), `Opgaven er gemt (${short(d)})`, true)} /></section>
             <section className="panel"><div className="sec">Mails og møder</div><Activity items={akt} /></section>
             <Group title="Hos samme firma" count={people.length + others.length} empty="Ingen andre personer eller projekter endnu.">
               {people.map(x => <PersonRow key={x.id} x={x} onOpen={() => onOpen({ kind: "person", id: x.id })} />)}
@@ -180,7 +181,8 @@ export default function Focus({ data, focusKey, tabLabel, onBack, onOpen, onChan
             <LinkedinFelt key={x.id} url={x.linkedin} onSave={url => run(() => setLinkedin(x.id, url), url.trim() ? "LinkedIn er gemt" : "LinkedIn er fjernet", true)} />
           </section>
           <section className="panel"><div className="sec">Små løfter</div>
-            <Promises items={loefterX} onDone={id => run(() => completeTask(id), "Løftet er klaret")} /></section>
+            <Promises key={x.id} items={loefterX} onDone={id => run(() => completeTask(id), "Løftet er klaret")}
+              onAdd={(t, d) => run(() => createTask(t, d, { person_id: x.id }), `Opgaven er gemt (${short(d)})`, true)} /></section>
           <section className="panel"><div className="sec">Mails og møder</div><Activity items={aktP} /></section>
           {projs.length > 0 && (
             <Group title="Projekter" count={projs.length}>
