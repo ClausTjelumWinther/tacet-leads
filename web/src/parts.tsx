@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { kr, short, whenLabel } from "./dates";
+import { addDays, kr, short, today, whenLabel } from "./dates";
 import { KATEGORI, STAGES, projectName, type ClaudeForslag, type Haendelse, type LoefteStat, type Opgave, type Person, type Projekt } from "./data";
 
 // Små genbrugelige byggesten. Hver funktion her er en "komponent": den tager data ind og returnerer HTML.
@@ -170,31 +170,74 @@ export function ForslagRow({ f, onYes, onNo }: { f: ClaudeForslag; onYes: () => 
   );
 }
 
-/** Små løfter på et kort: de åbne øverst med "Færdig", de klarede nedenunder med dato. */
-export function Promises({ items, onDone }: { items: LoefteStat[]; onDone: (id: string) => Promise<void> }) {
+/** Små løfter på et kort: de åbne øverst med "Færdig", de klarede nedenunder med dato.
+ *  Med onAdd vises "+ Opgave" nederst, så du selv kan skrive et løfte ind med dato. */
+export function Promises({ items, onDone, onAdd }: {
+  items: LoefteStat[]; onDone: (id: string) => Promise<void>;
+  onAdd?: (tekst: string, forfald: string) => Promise<void>;
+}) {
   const [busy, setBusy] = useState<string | null>(null);
-  if (!items.length) return <div className="empty tight">Ingen løfter endnu. De kommer af sig selv, når du indtaler "jeg lovede …".</div>;
   const aabne = items.filter(l => !l.faerdig);
   const klarede = items.filter(l => l.faerdig).slice(0, 5);
   return (
-    <ul className="promises">
-      {aabne.map(l => (
-        <li key={l.id}>
-          <span className="p-tekst">{l.tekst}</span>
-          <span className="side">
-            <WhenChip date={l.forfald} />
-            <button type="button" className="btn" disabled={busy === l.id}
-              onClick={async () => { setBusy(l.id); try { await onDone(l.id); } finally { setBusy(null); } }}>
-              {busy === l.id ? "Gemmer…" : "Færdig"}</button>
-          </span>
-        </li>
-      ))}
-      {klarede.map(l => (
-        <li key={l.id} className="done">
-          <span className="p-tekst">✓ {l.tekst}</span>
-          <span className="muted small">{l.faerdig_dato ? `klaret ${short(l.faerdig_dato)}` : "klaret"}</span>
-        </li>
-      ))}
-    </ul>
+    <>
+      {!items.length && <div className="empty tight">Ingen løfter endnu. Tryk "+ Opgave", eller indtal "jeg lovede …".</div>}
+      {items.length > 0 && (
+        <ul className="promises">
+          {aabne.map(l => (
+            <li key={l.id}>
+              <span className="p-tekst">{l.tekst}</span>
+              <span className="side">
+                <WhenChip date={l.forfald} />
+                <button type="button" className="btn" disabled={busy === l.id}
+                  onClick={async () => { setBusy(l.id); try { await onDone(l.id); } finally { setBusy(null); } }}>
+                  {busy === l.id ? "Gemmer…" : "Færdig"}</button>
+              </span>
+            </li>
+          ))}
+          {klarede.map(l => (
+            <li key={l.id} className="done">
+              <span className="p-tekst">✓ {l.tekst}</span>
+              <span className="muted small">{l.faerdig_dato ? `klaret ${short(l.faerdig_dato)}` : "klaret"}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {onAdd && <NyOpgave onAdd={onAdd} />}
+    </>
+  );
+}
+
+/** "+ Opgave": en lukket knap, der folder sig ud til tekst + dato. Datoen er i morgen som standard,
+ *  ligesom når Claude opretter et løfte fra en indtaling. */
+function NyOpgave({ onAdd }: { onAdd: (tekst: string, forfald: string) => Promise<void> }) {
+  const [aaben, setAaben] = useState(false);
+  const [tekst, setTekst] = useState("");
+  const [dato, setDato] = useState(() => addDays(today(), 1));
+  const [busy, setBusy] = useState(false);
+  const ok = tekst.trim().length > 0 && !!dato;
+
+  async function gem() {
+    if (!ok || busy) return;
+    setBusy(true);
+    try {
+      await onAdd(tekst.trim(), dato);
+      // Gemt: nulstil og fold sammen igen. Fejler det, bliver teksten stående.
+      setTekst(""); setDato(addDays(today(), 1)); setAaben(false);
+    } catch { /* fejlen vises af kortet */ } finally { setBusy(false); }
+  }
+
+  if (!aaben) return <button type="button" className="linkbtn ny-opgave-knap" onClick={() => setAaben(true)}>+ Opgave</button>;
+  return (
+    <div className="ny-opgave">
+      <input className="task-text" value={tekst} autoFocus placeholder="Fx: Ring og aftal møde"
+        aria-label="Opgave" onChange={e => setTekst(e.target.value)} onKeyDown={e => { if (e.key === "Enter") gem(); }} />
+      <div className="acts">
+        <input type="date" className="task-date" value={dato} aria-label="Forfald" onChange={e => setDato(e.target.value)} />
+        <button type="button" className="btn primary" disabled={!ok || busy} onClick={gem}>
+          {busy ? "Gemmer …" : `Gem (${short(dato || today())})`}</button>
+        <button type="button" className="linkbtn" disabled={busy} onClick={() => setAaben(false)}>Fortryd</button>
+      </div>
+    </div>
   );
 }
