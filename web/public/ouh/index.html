@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F0EB">
+<title>Tacet · AI i forskningen · OUH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Deltagerside til AI-sessionen på OUH 21/12: prompts med Kopiér-knap og links til øvelsens materiale.
+   Ingen data gemmes, og siden kræver ikke login. */
+:root { --sand: #F5F0EB; --ink: #174A42; --deep: #0E2E29; --muted: #5E756F; --line: rgba(23,74,66,.16); --white: #fff; --accent: #3269A0; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 17px/1.55 'Instrument Sans', system-ui, sans-serif; overflow-x: clip; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 max(18px, 4vw); }
+header { padding: 48px 0 20px; }
+.mark { font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; }
+h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6vw, 56px); line-height: 1.02; margin: 18px 0 12px; text-wrap: balance; }
+h1 em, h2 em { font-style: italic; color: var(--accent); }
+.lead { color: var(--muted); max-width: 60ch; margin: 0; }
+nav { position: sticky; top: 0; z-index: 3; background: var(--sand); border-bottom: .5px solid var(--line); }
+nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+nav a { flex: none; color: var(--ink); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 99px; border: .5px solid var(--line); background: var(--white); }
+.rule { margin: 22px 0 0; background: var(--ink); color: var(--sand); border-radius: 12px; padding: 16px 20px; font-size: 16px; }
+.rule b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 21px; display: block; margin-bottom: 2px; }
+section { padding: 40px 0 8px; }
+h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+.p { background: var(--white); border: .5px solid var(--line); border-radius: 12px; margin: 0 0 14px; overflow: hidden; }
+.p-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: .5px solid var(--line); }
+.p-head h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.p-head span { color: var(--muted); font-size: 14px; font-weight: 400; }
+button.copy { flex: none; appearance: none; font: inherit; font-size: 15px; padding: 9px 16px; min-height: 40px; border-radius: 99px; border: 0; background: var(--ink); color: var(--sand); cursor: pointer; }
+button.copy.ok { background: #4f8a5b; }
+button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+pre { margin: 0; padding: 16px 18px; white-space: pre-wrap; word-wrap: break-word; font: 15px/1.55 'Instrument Sans', system-ui, sans-serif; color: var(--deep); max-height: 340px; overflow: auto; }
+.docs { display: grid; gap: 10px; }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; background: var(--white); border: .5px solid var(--line); border-radius: 12px; padding: 14px 18px; text-decoration: none; color: var(--ink); }
+.doc b { font-weight: 600; }
+.doc small { grid-column: 1; color: var(--muted); font-size: 14px; }
+.doc i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--accent); font-size: 14px; white-space: nowrap; }
+.doc.main { background: color-mix(in srgb, var(--accent) 10%, var(--white)); }
+footer { padding: 48px 0 64px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--ink); }
+@media (max-width: 560px) { .p-head { flex-wrap: wrap; } .doc { grid-template-columns: minmax(0, 1fr); } .doc i { grid-row: auto; grid-column: 1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">Tacet</div>
+    <h1>AI i forskningen, <em>hands-on</em></h1>
+    <p class="lead">Nuklearmedicinsk Afdeling, OUH · 21. december 2026. Her er dagens prompts og materiale. Tryk Kopiér, og indsæt i Copilot eller SydChat.</p>
+    <div class="rule"><b>I dag arbejder vi kun med offentligt materiale</b>Ingen patientdata, CPR-numre, upublicerede data eller andres manuskripter. Brug Copilot med din SDU-konto og det grønne skjold, eller SydChat på OUH.</div>
+  </header>
+</div>
+<nav><div class="wrap"><a href="#opgave1">Opgave 1</a><a href="#materiale">Materiale</a><a href="#vinkler">Fem vinkler</a><a href="#opgave2">Opgave 2</a><a href="#ansvar">Oplys din brug</a></div></nav>
+
+<div class="wrap">
+  <section id="opgave1">
+    <h2>Opgave 1: <em>Lær AI'en at kende dig</em></h2>
+    <p class="sub">Indsæt prompten. Fortæl kort om dig selv, og svar på de spørgsmål, den stiller. Gem resultatet som dine faste instruktioner eller i dit eget promptbibliotek.</p>
+    <div class="p"><div class="p-head"><h3>Masterprompt <span>· ca. 20 min</span></h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Jeg vil gerne have hjælp til at skrive en personlig arbejdsinstruks til dig, som jeg kan genbruge i mine faste instruktioner, i projekter og i mit eget promptbibliotek.
+
+Om mig:
+- Min rolle: [fx forsker, lektor, ph.d.-studerende, overlæge]
+- Mit fagområde: [fx nuklearmedicin, billeddiagnostik]
+- Mine typiske opgaver: [fx fondsansøgninger, protokoller, artikler, bedømmelser, undervisning, præsentationer]
+- Det, jeg gerne vil have mere hjælp til: [...]
+- Det, der frustrerer mig ved AI i dag: [...]
+
+Før du skriver instruksen, skal du lave en kort analyse i tre dele:
+A. Det, du ved om mig ud fra det, jeg har skrevet
+B. Det, du antager
+C. Maksimalt fire præcise spørgsmål, der vil gøre instruksen væsentligt bedre
+
+Når jeg har svaret, skriver du instruksen. Den skal:
+- være konkret og personlig, ikke generisk
+- være nøgtern, kritisk og praktisk
+- sige tydeligt, at du aldrig må opfinde fakta, kilder, referencer, data eller resultater
+- bede dig skelne mellem fakta, vurderinger, antagelser og usikkerhed
+- bede dig finde svagheder, huller og næste skridt, ikke kun gøre teksten pænere
+- bede dig stille opfølgende spørgsmål ved komplekse opgaver
+- minde mig om aldrig at dele patientdata, personoplysninger eller upublicerede data
+
+Start med A, B og C. Skriv ikke instruksen endnu.</pre></div>
+  </section>
+
+  <section id="materiale">
+    <h2>Materiale til <em>øvelserne</em></h2>
+    <p class="sub">Alt er offentligt tilgængeligt. Hent artiklen som PDF fra siden, og læg den ind i dit AI-værktøj.</p>
+    <div class="docs">
+      <a class="doc main" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11813999/" target="_blank" rel="noopener"><b>Generative AI and large language models in nuclear medicine: current status and future prospects</b><small>Annals of Nuclear Medicine, 2024 · fri adgang via PubMed Central · artiklen til øvelsen</small><i>Åbn artiklen →</i></a>
+      <a class="doc" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10792146/" target="_blank" rel="noopener"><b>ESR Journals: retningslinjer for brug af sprogmodeller</b><small>Radiologiske tidsskrifters fælles regler for forfattere, bedømmere og redaktører</small><i>Åbn →</i></a>
+      <a class="doc" href="https://www.icmje.org/recommendations/" target="_blank" rel="noopener"><b>ICMJE Recommendations</b><small>Medicinske tidsskrifters fælles regler, også om AI-assisteret skrivning</small><i>Åbn →</i></a>
+      <a class="doc" href="https://digst.dk/media/29727/guide-til-offentlige-myndigheder-om-ansvarlig-anvendelse-af-generativ-kunstig-intelligens.pdf" target="_blank" rel="noopener"><b>Digitaliseringsstyrelsen: ansvarlig brug af generativ AI</b><small>Guide til offentlige myndigheder, januar 2024 (PDF)</small><i>Åbn →</i></a>
+      <a class="doc" href="https://sdunet.dk/en/servicesider/it/nyheder-it/ai-politik" target="_blank" rel="noopener"><b>SDU's AI-politik</b><small>Vedtaget af SDU's udvalg for informationssikkerhed og databeskyttelse</small><i>Åbn →</i></a>
+      <a class="doc" href="https://cai-x.dk/kom-i-gang-med-ai/vaerktojer-og-guides/ai-pa-ouh" target="_blank" rel="noopener"><b>AI på OUH</b><small>CAI-X: værktøjer for ansatte på OUH, i regionen og på SDU, fx Scite og Transcriber</small><i>Åbn →</i></a>
+    </div>
+  </section>
+
+  <section id="vinkler">
+    <h2>Samme data, <em>fem vinkler</em></h2>
+    <p class="sub">Læg artiklen ind, og prøv prompterne én ad gangen. Læg mærke til, hvor forskellige svarene bliver.</p>
+    <div class="p"><div class="p-head"><h3>1 · Fast struktur</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Lav et resumé af den vedhæftede artikel i præcis denne struktur, så jeg kan sammenligne den med andre artikler senere:
+- Formål (1-2 linjer)
+- Metode (3 punkter)
+- Vigtigste resultater (3 punkter)
+- Begrænsninger, som forfatterne selv nævner
+- Begrænsninger, som forfatterne ikke nævner
+- Relevans for nuklearmedicinsk forskning (2 linjer)
+Svar kun ud fra artiklen. Skriv "fremgår ikke", hvis noget mangler.</pre></div>
+    <div class="p"><div class="p-head"><h3>2 · Den kritiske bedømmer</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Læs den vedhæftede artikel som en kritisk og erfaren fagfællebedømmer i nuklearmedicin.
+Giv mig:
+1. De tre største svagheder i artiklens argumentation
+2. Påstande, der ikke er godt nok dokumenteret
+3. Spørgsmål, du ville stille forfatterne
+Vær ærlig og konkret. Ros kun det, der fortjener det.</pre></div>
+    <div class="p"><div class="p-head"><h3>3 · Fra artikel til projekt</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Ud fra den vedhæftede artikel: Foreslå tre konkrete forskningsspørgsmål, som en nuklearmedicinsk afdeling kunne undersøge inden for to år.
+For hvert forslag: hvorfor er det relevant, hvilke data ville det kræve, og hvad er den største risiko for, at det ikke lykkes?
+Marker tydeligt, hvad der bygger på artiklen, og hvad der er dine egne vurderinger.</pre></div>
+    <div class="p"><div class="p-head"><h3>4 · Knowledge gaps</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Hvilke vigtige spørgsmål om brugen af sprogmodeller i nuklearmedicin svarer den vedhæftede artikel ikke på?
+List fem huller i den nuværende viden, og forklar for hvert, hvorfor det er vigtigt at få besvaret.
+Opfind ingen studier eller referencer. Hvis du henviser til noget uden for artiklen, så skriv det tydeligt.</pre></div>
+    <div class="p"><div class="p-head"><h3>5 · Tving kilderne frem</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Find tre påstande i den vedhæftede artikel, som du er usikker på eller ikke kan kontrollere.
+For hver påstand: citér den præcise sætning, angiv hvor i artiklen den står, og forklar, hvorfor du er usikker.
+Gæt ikke. Er du sikker på det hele, så sig det.</pre></div>
+  </section>
+
+  <section id="opgave2">
+    <h2>Opgave 2: <em>Dit eget projektrum</em></h2>
+    <p class="sub">Vælg ét. Prompten får AI'en til at skrive instruksen til et projekt (Copilot Notebook, et ChatGPT- eller Claude-projekt). Svar på dens spørgsmål, og sæt så rummet op.</p>
+    <div class="p"><div class="p-head"><h3>Forskning</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Jeg vil oprette et projekt til mit forskningsarbejde. Det skal hjælpe mig med at udvikle, strukturere og kvalitetssikre forskningsidéer, protokoller, artikler og præsentationer. Du skal være en kritisk og konstruktiv sparringspartner.
+
+Projektet skal især støtte:
+- udvikling af forskningsidéer og knowledge gaps
+- kritisk vurdering af antagelser og metode
+- strukturering og review af protokoller
+- feedback på faglige tekster, dansk og engelsk
+
+Faste regler:
+- Opfind aldrig fakta, studier, resultater, referencer eller kilder
+- Skeln mellem fakta, vurderinger, antagelser og usikkerhed
+- Vær kritisk, ikke overdrevent positiv
+- Stil afklarende spørgsmål ved komplekse opgaver
+- Ændr ikke fagligt indhold, navne, titler eller data uden at markere det
+- Mind mig om aldrig at dele patientdata, personoplysninger eller upublicerede data
+
+Lav nu:
+1. Et navn til projektet
+2. En færdig tekst til projektets instruktioner
+3. En liste over materiale, jeg trygt kan lægge i projektet, og materiale jeg ikke bør
+4. Fem faste prompts: forskningsidé, knowledge gap, protokolreview, metodekritik, kvalitetstjek
+5. Fem spørgsmål til mig, der kan gøre projektet bedre</pre></div>
+    <div class="p"><div class="p-head"><h3>Fondsansøgninger</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Jeg vil oprette et projekt til fondsansøgninger og projektbeskrivelser. Du skal være kritisk fondsbedømmer, redaktør og den, der finder svaghederne, uden at opfinde fakta, resultater eller overdreven betydning.
+
+Projektet skal især hjælpe med:
+- en skarp projektidé og klar problemformulering
+- realistisk metode og tydelig relevans
+- sammenhæng mellem mål, aktiviteter, budget og effekt
+- den kritiske feedback, en bedømmer ville give
+
+Faste regler:
+- Vær ærlig og kritisk. Find det, der kan få ansøgningen afvist
+- Opfind ikke resultater, kilder, samarbejdspartnere, budgettal eller effekter
+- Bevar min faglige stemme, og marker ændringer, der kan påvirke betydningen
+
+Lav nu:
+1. Et navn til projektet
+2. En færdig tekst til projektets instruktioner
+3. Fem faste prompts: første idé, kritisk bedømmelse, svaghedsanalyse, budget- og aktivitetslogik, endeligt tjek
+4. Fem spørgsmål til mig, der kan gøre projektet mere præcist</pre></div>
+    <div class="p"><div class="p-head"><h3>Prioritering og overblik</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>Jeg vil oprette et projekt, der hjælper mig med overblik, prioritering og realistisk planlægning. Jeg har mange projekter, deadlines og idéer i gang samtidig.
+
+Du skal være en realistisk projektleder og prioriteringspartner. Hjælp mig med:
+- overblik over projekter og deadlines
+- realistiske ugeplaner
+- at beslutte, hvad der skal gøres nu, vente, delegeres eller droppes
+- forberedelse af møder
+
+Faste regler:
+- Vær realistisk, ikke bare opmuntrende
+- Udfordr mig, hvis planen er for ambitiøs, og hjælp mig med at vælge fra
+- Giv korte, konkrete forslag, og slut med "næste bedste handling"
+
+Lav nu:
+1. Et navn til projektet
+2. En færdig tekst til projektets instruktioner
+3. En enkel ugentlig rutine for, hvordan jeg bruger projektet
+4. Fem faste prompts: ugeplan, daglig prioritering, deadline-overblik, hvad siger jeg nej til, mødeforberedelse</pre></div>
+  </section>
+
+  <section id="ansvar">
+    <h2>Oplys din brug <em>af AI</em></h2>
+    <p class="sub">Tidsskrifterne kræver, at du oplyser, hvordan du har brugt AI. Tjek altid det konkrete tidsskrifts regler. Her er et udgangspunkt.</p>
+    <div class="p"><div class="p-head"><h3>Eksempel på erklæring</h3><button class="copy" type="button">Kopiér</button></div>
+<pre>During the preparation of this work, the authors used [værktøj, version] to [formål, fx improve language and readability / summarise background literature]. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.</pre></div>
+  </section>
+
+  <footer>Tacet · Claus Tjelum Winther · claus@tacet.dk · <a href="https://www.tacet.dk/">tacet.dk</a><br>Prompts må frit bruges og tilpasses. AI kan tage fejl: tjek altid svar og referencer.</footer>
+</div>
+
+<script>
+{
+  /* Kopiér-knapperne: kopierer teksten i den tilhørende boks */
+  document.querySelectorAll('.p').forEach(box => {
+    const btn = box.querySelector('button.copy'), pre = box.querySelector('pre');
+    btn.addEventListener('click', async () => {
+      const txt = pre.textContent.trim();
+      let ok = false;
+      try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+        /* reserve: markér teksten og brug den gamle kopi-kommando */
+        const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+      }
+      btn.textContent = ok ? 'Kopieret' : 'Markeret, tryk Ctrl+C';
+      btn.classList.toggle('ok', ok);
+      setTimeout(() => { btn.textContent = 'Kopiér'; btn.classList.remove('ok'); }, 2200);
+    });
+  });
+}
+</script>
+</body>
+</html>
