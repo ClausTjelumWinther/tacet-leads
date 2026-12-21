@@ -62,12 +62,16 @@ h1 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 40
     $('wait').hidden = true; $('q').hidden = false;
     $('qn').textContent = 'Spørgsmål ' + (q.i + 1) + ' af ' + q.n;
     $('qt').textContent = q.q;
-    const mine = answers[q.i], got = !!q.got && typeof q.got === 'object' && mine != null && q.got[me] === mine;
+    const mine = answers[q.i], got = !!q.got && typeof q.got === 'object' && mine != null && same(q.got[me], mine);
     /* skærmen kvitterer; mangler kvitteringen, sendes svaret igen */
     if (mine != null && q.got && !got) send({ id: me, i: q.i, v: mine });
-    $('thx').textContent = mine == null ? '' : got ? 'Tak, dit svar er modtaget. Du kan stadig ændre det.' : 'Sender dit svar …';
+    const tom = mine == null || (Array.isArray(mine) && !mine.length);
+    $('thx').textContent = tom ? (q.type === 'flere' ? 'Vælg alle, der passer.' : '') : got ? 'Tak, dit svar er modtaget. Du kan stadig ændre det.' : 'Sender dit svar …';
     if (q.type === 'ord') {
       $('opts').replaceChildren(); $('opts').dataset.key = ''; $('word').hidden = false;
+      /* ét ord eller nogle få ord, alt efter spørgsmålet */
+      const n = Math.max(1, +q.ord || 1);
+      $('w').maxLength = n > 1 ? 40 : 24; $('w').placeholder = n > 1 ? 'Et par ord' : 'Ét ord';
       if (mine && document.activeElement !== $('w')) $('w').value = mine;
     } else {
       $('word').hidden = true;
@@ -77,25 +81,31 @@ h1 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 40
         $('opts').dataset.key = key;
         $('opts').replaceChildren(...q.options.map((o, k) => {
           const b = document.createElement('button'); b.type = 'button'; b.textContent = o;
-          b.onclick = () => vote(k);
+          /* flere svar: et tryk slår valget til eller fra */
+          b.onclick = () => curQ && curQ.type === 'flere' ? vote(toggle(answers[curQ.i], k)) : vote(k);
           return b;
         }));
       }
-      [...$('opts').children].forEach((b, k) => b.classList.toggle('on', mine === k));
+      [...$('opts').children].forEach((b, k) => b.classList.toggle('on', Array.isArray(mine) ? mine.includes(k) : mine === k));
     }
   }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const toggle = (arr, k) => { const a = Array.isArray(arr) ? arr.slice() : []; const i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); return a.sort((x, y) => x - y); };
   function vote(v) {
     if (!curQ) return;
-    answers[curQ.i] = v; keep();
+    /* også et tomt valg gemmes, så det kan sendes igen og kvitteres som alle andre svar */
+    answers[curQ.i] = v;
+    keep();
     send({ id: me, i: curQ.i, v });
     show(Object.assign({}, curQ, { got: undefined }));
     if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
   }
   $('word').addEventListener('submit', e => {
     e.preventDefault();
-    const w = $('w').value.trim().split(/\s+/)[0] || '';
+    const n = Math.max(1, +(curQ && curQ.ord) || 1);
+    const w = $('w').value.trim().split(/\s+/).slice(0, n).join(' ');
     if (!w) return;
-    $('w').value = w; $('w').blur(); vote(w.slice(0, 24));
+    $('w').value = w; $('w').blur(); vote(w.slice(0, n > 1 ? 40 : 24));
   });
 
   /* Forbindelsen reparerer sig selv: telefonen spørger efter spørgsmålet hvert 3. sekund,
